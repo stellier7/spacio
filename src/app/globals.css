@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #172b28;
+  --color-forest-deep: #101e1c;
+  --color-gold: #b89562;
+  --color-gold-deep: #7d6240;
+  --color-ivory: #f5f2eb;
+  --color-ivory-deep: #e7e1d4;
+  --color-charcoal: #292c2b;
+  --color-line: rgb(23 43 40 / 14%);
+  --font-display: var(--font-playfair), "Times New Roman", serif;
+  --font-sans: var(--font-montserrat), "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+::selection {
+  background: #172b28;
+  color: #f5f2eb;
+}
+
+:focus-visible {
+  outline: 2px solid #b89562;
+  outline-offset: 3px;
+}
+
+@layer components {
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #172b28;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid rgb(23 43 40 / 16%);
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.95rem;
+  color: #292c2b;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+textarea.field {
+  border-radius: 1.35rem;
+  padding-top: 1rem;
+}
+
+.field:focus {
+  border-color: #b89562;
+  outline: none;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #172b28;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f5f2eb;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.btn:hover {
+  background: #101e1c;
+  transform: translateY(-1px);
+}
+
+.btn-line {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #172b28;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #172b28;
+  background: transparent;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.btn-line:hover {
+  background: #172b28;
+  color: #f5f2eb;
+  transform: translateY(-1px);
+}
+
+.btn:disabled,
+.btn-line:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.operation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid rgb(23 43 40 / 16%);
+  border-radius: 999px;
+}
+
+.operation input {
+  position: absolute;
+  opacity: 0;
+}
+
+.operation span {
+  display: grid;
+  min-height: 3rem;
+  place-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.operation input:checked + span {
+  background: #172b28;
+  color: #f5f2eb;
+}
+
+.operation input:focus-visible + span {
+  outline: 2px solid #b89562;
+  outline-offset: -2px;
+}
+
+.sheet {
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.chip:hover,
+.chip[aria-current="page"] {
+  border-color: #172b28;
+  background: #172b28;
+  color: #f5f2eb;
+}
+
+.enter {
+  animation: rise-in 800ms ease both;
+}
+
+.fade-swap {
+  animation: fade-swap 480ms ease;
+}
+
+.rise {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise[data-armed="true"] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 700ms ease, transform 700ms ease;
+  }
+
+  .rise[data-armed="true"][data-in="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-swap {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .fade-swap,
+  .btn,
+  .btn-line {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+}
