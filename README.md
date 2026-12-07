@@ -41,7 +41,9 @@ El almacenamiento es un archivo local para esta etapa. `src/server/store.ts` con
 
 ## Cloudflare Workers
 
-El repositorio incluye `wrangler.jsonc` para el Worker `spacio`. En Workers Builds el comando de build puede seguir siendo `npm run build`: si la variable `WORKERS_CI` está presente, ese comando también genera `.open-next` para que `npx wrangler deploy` o `npx wrangler preview` publiquen el sitio.
+El repositorio incluye `wrangler.jsonc` para el Worker `spacio`. Workers Builds puede ejecutar solo `npx wrangler deploy`, sin un comando de build. Wrangler detecta OpenNext y llama a `opennextjs-cloudflare deploy`, que exige la carpeta `.open-next`. El `postinstall` envuelve ese comando para compilarla cuando falta.
+
+Si en el panel el comando de build es `npm run build`, y `WORKERS_CI` está presente, ese paso también genera `.open-next` y el deploy no vuelve a compilar.
 
 Defina `SPACIO_SESSION_SECRET` en Variables and secrets del Worker, no en el repositorio. El catálogo público sale del seed. El panel escribe en un archivo local, así que en Workers esos cambios no se conservan entre peticiones.
 
