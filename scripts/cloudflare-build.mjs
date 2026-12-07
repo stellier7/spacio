@@ -1,10 +1,12 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
-// Workers Builds runs `npm run build` and then `npx wrangler deploy` or
-// `npx wrangler preview`. The adapter has to finish inside the build step,
-// because Wrangler only publishes `.open-next`. Local builds stay on Next.js.
-if (process.env.WORKERS_CI !== "1") {
+// When Workers Builds runs `npm run build` before deploy, finish the OpenNext
+// adapter here. `npx wrangler deploy` with an empty build command is handled
+// by scripts/opennext-cloudflare-bin.mjs. Local builds stay on Next.js.
+// Skip when that wrapper already started the OpenNext build, or this hook
+// would start a second one in the middle of the first.
+if (process.env.WORKERS_CI !== "1" || process.env.SPACIO_OPENNEXT_BUILD === "1") {
   process.exit(0);
 }
 

@@ -9,6 +9,7 @@
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "postinstall": "node scripts/install-opennext-bin.mjs",
     "lint": "eslint",
     "test": "tsx --test src/domain/*.test.ts"
   },
