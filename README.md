@@ -35,7 +35,7 @@ Abra `/admin/setup` para crear el primer administrador. La contraseña se guarda
 
 ## Datos
 
-El inventario de demostración vive en `src/data/seed.ts`. Las fotografías son referencias de Unsplash, no inmuebles en Honduras. Borrar `data/store.json` vuelve al catálogo inicial.
+El inventario de demostración vive en `src/data/seed.ts`. Son fichas ficticias: no describen inmuebles reales y no traen teléfono ni dirección. Las fotografías son referencias de Unsplash, no esas propiedades. Borrar `data/store.json` vuelve al catálogo inicial.
 
 El almacenamiento es un archivo local para esta etapa. `src/server/store.ts` concentra la lectura y la escritura; una base de datos de producción puede reemplazar ese módulo sin cambiar los permisos.
 

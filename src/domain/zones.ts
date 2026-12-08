@@ -68,7 +68,7 @@ export const zones: Zone[] = [
     city: "Santa Ana",
     department: "Francisco Morazán",
     image: "/zones/santa-ana.jpg",
-    summary: "Municipio del departamento de Francisco Morazán. Cerro de Hula queda en esta jurisdicción.",
+    summary: "Municipio del departamento de Francisco Morazán, al sur del Distrito Central.",
   },
 ];
 
