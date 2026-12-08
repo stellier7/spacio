@@ -38,22 +38,10 @@ export default async function HomePage() {
   const featured = published.filter((property) => property.featured);
   const featuredIds = new Set(featured.map((property) => property.id));
   const recent = published.filter((property) => !featuredIds.has(property.id)).slice(0, 4);
-  const hatilloLeft = featured.find((property) => property.slug === "casa-el-hatillo-km-7");
-  const hatilloRight = featured.find((property) => property.slug === "casa-el-hatillo-km-7-5");
-  const otherFeatured = featured.filter((property) => property !== hatilloLeft && property !== hatilloRight);
-  const diagonal = hatilloLeft != null && hatilloRight != null && otherFeatured.length >= 2;
-  const featuredSlots = diagonal
-    ? [
-        { property: hatilloLeft, className: "order-1 lg:col-span-7" },
-        { property: otherFeatured[0], className: "order-2 lg:col-span-5" },
-        { property: otherFeatured[1], className: "order-3 lg:col-span-5" },
-        { property: hatilloRight, className: "order-4 lg:col-span-7" },
-        ...otherFeatured.slice(2).map((property) => ({ property, className: "lg:col-span-6" })),
-      ]
-    : featured.map((property, index) => ({
-        property,
-        className: index % 3 === 0 ? "lg:col-span-7" : "lg:col-span-5",
-      }));
+  const featuredSlots = featured.map((property, index) => ({
+    property,
+    className: index % 3 === 0 ? "lg:col-span-7" : "lg:col-span-5",
+  }));
   const agencies = new Map(store.agencies.map((agency) => [agency.id, agency]));
   const jsonLd = {
     "@context": "https://schema.org",
